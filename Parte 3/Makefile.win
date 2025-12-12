@@ -1,0 +1,61 @@
+# Project: Proyecto
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = GestorArchivos.o Hospital.o main.o OperacionesPacientes.o Paciente.o Validaciones.o Citas.o Doctor.o OperacionesDoctores.o HistorialMedico.o OperacionesCitas.o OperacionesHistorial.o
+LINKOBJ  = GestorArchivos.o Hospital.o main.o OperacionesPacientes.o Paciente.o Validaciones.o Citas.o Doctor.o OperacionesDoctores.o HistorialMedico.o OperacionesCitas.o OperacionesHistorial.o
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = "Proyecto .exe"
+CXXFLAGS = $(CXXINCS) -std=c++11
+CFLAGS   = $(INCS) -std=c++11
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+GestorArchivos.o: GestorArchivos.cpp
+	$(CPP) -c GestorArchivos.cpp -o GestorArchivos.o $(CXXFLAGS)
+
+Hospital.o: Hospital.cpp
+	$(CPP) -c Hospital.cpp -o Hospital.o $(CXXFLAGS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+OperacionesPacientes.o: OperacionesPacientes.cpp
+	$(CPP) -c OperacionesPacientes.cpp -o OperacionesPacientes.o $(CXXFLAGS)
+
+Paciente.o: Paciente.cpp
+	$(CPP) -c Paciente.cpp -o Paciente.o $(CXXFLAGS)
+
+Validaciones.o: Validaciones.cpp
+	$(CPP) -c Validaciones.cpp -o Validaciones.o $(CXXFLAGS)
+
+Citas.o: Citas.cpp
+	$(CPP) -c Citas.cpp -o Citas.o $(CXXFLAGS)
+
+Doctor.o: Doctor.cpp
+	$(CPP) -c Doctor.cpp -o Doctor.o $(CXXFLAGS)
+
+OperacionesDoctores.o: OperacionesDoctores.cpp
+	$(CPP) -c OperacionesDoctores.cpp -o OperacionesDoctores.o $(CXXFLAGS)
+
+HistorialMedico.o: HistorialMedico.cpp
+	$(CPP) -c HistorialMedico.cpp -o HistorialMedico.o $(CXXFLAGS)
+
+OperacionesCitas.o: OperacionesCitas.cpp
+	$(CPP) -c OperacionesCitas.cpp -o OperacionesCitas.o $(CXXFLAGS)
+
+OperacionesHistorial.o: OperacionesHistorial.cpp
+	$(CPP) -c OperacionesHistorial.cpp -o OperacionesHistorial.o $(CXXFLAGS)
